@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="About Us | CODENIFT AI">
+	<Navbar />
+	<main class="pt-32 px-6 min-h-screen bg-slate-50">
+		<div class="max-w-4xl mx-auto text-center space-y-8">
+			<h1 class="text-5xl font-extrabold text-slate-900">About Us</h1>
+			<p class="text-xl text-slate-600 leading-relaxed">
+				We are a cinematic storytelling agency powered by AI. Our mission is to create immersive digital experiences that blur the line between reality and animation.
+			</p>
+			<div class="pt-10">
+				<a href="/" class="text-blue-600 font-bold hover:underline">← Back to Home</a>
+			</div>
+		</div>
+	</main>
+	<Footer />
+</Layout>

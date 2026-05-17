@@ -1,0 +1,195 @@
+---
+
+---
+
+<section id="hero-section" class="relative w-full h-[800vh] bg-black">
+    <div class="sticky top-0 left-0 w-full h-screen overflow-hidden">
+        <!-- Canvas for Image Sequence -->
+        <canvas id="sequence-canvas" class="w-full h-full object-cover"
+        ></canvas>
+
+        <!-- Rain Overlay -->
+        <!-- <div class="absolute inset-0 pointer-events-none rain-overlay opacity-30"></div> -->
+        
+        <!-- Film Grain Overlay -->
+        <div class="absolute inset-0 pointer-events-none film-grain opacity-[0.03]"></div>
+
+        <!-- Scroll Indicator -->
+        <div
+            class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"
+        >
+            <span
+                class="text-[10px] uppercase tracking-widest text-white/60 font-bold"
+                >Scroll to Play</span
+            >
+            <div
+                class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"
+            >
+            </div>
+        </div>
+    </div>
+
+    <!-- Ultra Sharpen SVG Filter -->
+    <svg class="hidden">
+        <filter id="sharpen">
+            <feConvolveMatrix 
+                order="3" 
+                preserveAlpha="true" 
+                kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" />
+        </filter>
+    </svg>
+</section>
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const canvas = document.getElementById(
+        "sequence-canvas",
+    ) as HTMLCanvasElement;
+    const context = canvas.getContext("2d");
+    const frameCount = 186;
+
+
+    // Preload images
+    const images: HTMLImageElement[] = [];
+    const sequence = {
+        frame: 0,
+    };
+
+    const currentFrame = (index: number) =>
+        `/images/sequence/${(index + 1).toString().padStart(5, "0")}.webp`;
+
+    const preloadImages = () => {
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+    };
+
+    preloadImages();
+
+    // Render function
+    const render = () => {
+        if (!context) return;
+        const img = images[sequence.frame];
+        if (!img) return;
+
+        // Logical dimensions (screen pixels)
+        const logicalWidth = window.innerWidth;
+        const logicalHeight = window.innerHeight;
+
+        const canvasRatio = logicalWidth / logicalHeight;
+        const imgRatio = img.width / img.height;
+
+        let drawWidth, drawHeight, offsetX, offsetY;
+
+        if (canvasRatio > imgRatio) {
+            drawWidth = logicalWidth;
+            drawHeight = logicalWidth / imgRatio;
+            offsetX = 0;
+            offsetY = (logicalHeight - drawHeight) / 2;
+        } else {
+            drawWidth = logicalHeight * imgRatio;
+            drawHeight = logicalHeight;
+            offsetX = (logicalWidth - drawWidth) / 2;
+            offsetY = 0;
+        }
+
+        context.clearRect(0, 0, logicalWidth, logicalHeight);
+        
+        // Premium Cinematic Post-processing
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = "high";
+        context.filter = "url(#sharpen) contrast(1.1) brightness(1.02) saturate(1.1)";
+        
+        context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        
+        // Reset filter for other drawings if any
+        context.filter = "none";
+    };
+
+    // Set canvas dimensions with high-DPI support
+    const setCanvasSize = () => {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        
+        // Scale back the display size via CSS
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        
+        context?.scale(dpr, dpr);
+        render(); // Re-render on resize
+    };
+
+    window.addEventListener("resize", setCanvasSize);
+    setCanvasSize();
+
+    // GSAP Scroll Animation
+    images[0].onload = render;
+
+    gsap.to(sequence, {
+        frame: frameCount - 1,
+        snap: "frame",
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#hero-section",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.5,
+        },
+        onUpdate: render,
+    });
+
+    // Story Text Animations
+    const storyTimeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#hero-section",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+        },
+    });
+
+    storyTimeline
+        .to("#story-text", { opacity: 1, y: -20, duration: 1 })
+        .to("#story-text", { opacity: 0, y: -40, duration: 1 }, "+=2")
+        .to("#story-text", { opacity: 1, scale: 1.1, duration: 1 }, "+=4")
+        .to("#story-text", { opacity: 0, duration: 1 }, "+=2");
+</script>
+
+<style>
+    /* .rain-overlay {
+        background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        background-repeat: repeat;
+        animation: rain 0.3s linear infinite;
+    } */
+
+    .film-grain {
+        background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        background-repeat: repeat;
+        animation: grain 0.1s steps(2) infinite;
+    }
+
+    @keyframes grain {
+        0%, 100% { transform: translate(0, 0); }
+        10% { transform: translate(-1%, -1%); }
+        20% { transform: translate(1%, 1%); }
+        30% { transform: translate(-2%, 2%); }
+        40% { transform: translate(3%, -1%); }
+        50% { transform: translate(-1%, 2%); }
+        60% { transform: translate(2%, 1%); }
+        70% { transform: translate(-3%, -2%); }
+        80% { transform: translate(1%, -3%); }
+        90% { transform: translate(-2%, 1%); }
+    }
+
+    /* @keyframes rain {
+        from { background-position: 0 0; }
+        to { background-position: 100px 500px; }
+    } */
+</style>

@@ -1,0 +1,188 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Home | CODENIFT AI">
+	<Navbar />
+	<main>
+		<Hero />
+		<!-- Cloud Background Wrapper for Sections 1, 2 & 3 -->
+		<div class="cloud-bg text-white relative">
+			<!-- Section 1: Why We Are Special -->
+			<section class="min-h-screen w-full flex items-center justify-center px-6 relative overflow-hidden gs-pin-section">
+				<div class="max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-12 relative z-10 bg-white/10 backdrop-blur-2xl border border-white/30 rounded-[3rem] p-8 md:p-16 shadow-[0_30px_60px_rgba(0,0,0,0.15)] overflow-hidden gs-slide-section">
+					<!-- Ambient Glass Glow -->
+					<div class="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-white/5 z-0 pointer-events-none"></div>
+					<!-- Image Left -->
+					<div class="flex-1 w-full flex justify-center relative gs-slide-left z-10">
+						<div class="absolute w-72 h-72 md:w-96 md:h-96 bg-white/30 rounded-full blur-3xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none"></div>
+						<img src="/images/ducks/duck2.png" alt="Cartoon Character" class="w-full max-w-md object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.4)] hover:-translate-y-4 hover:scale-105 transition-all duration-700 relative z-10" />
+					</div>
+					<!-- Content Right -->
+					<div class="flex-1 space-y-8 text-left gs-slide-right relative z-10">
+						<h2 class="text-6xl md:text-7xl lg:text-[6rem] font-black leading-tight text-white drop-shadow-xl" style="font-family: 'Playfair Display', serif; text-shadow: 2px 4px 15px rgba(0,0,0,0.4);">
+							Why We Are <br />
+							<span class="italic font-light text-blue-100">Special </span>
+						</h2>
+						<p class="text-white text-xl md:text-2xl lg:text-[1.35rem] font-medium leading-relaxed drop-shadow-md border-l-[6px] border-white/90 pl-6 text-left" style="font-family: 'Outfit', sans-serif;">
+							Dedicated to Elevating Your Enterprise. We don't just build software; we build partnerships. Our primary focus is on driving measurable growth, optimizing your processes, and ensuring your company reaches its absolute highest potential.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 2: AI Transformation -->
+			<!-- Section 2: AI Transformation -->
+			<section class="min-h-screen w-full flex items-center justify-center px-6 relative overflow-hidden gs-pin-section">
+				<div class="max-w-7xl w-full mx-auto relative z-10 h-[80vh] flex flex-col md:flex-row items-center justify-center gs-slide-section">
+					
+					<!-- Massive Background Typography -->
+					<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 gs-slide-left opacity-10 whitespace-nowrap">
+						<!-- <h2 class="text-[8rem] md:text-[18rem] font-black leading-none text-white tracking-tighter" style="font-family: 'Outfit', sans-serif;">
+							AI.CORE
+						</h2> -->
+					</div>
+
+					<!-- Futuristic Robot Image (Right) -->
+					<div class="absolute right-0 md:right-4 top-1/2 -translate-y-1/2 w-[350px] md:w-[650px] h-[350px] md:h-[650px] gs-slide-right z-10">
+						<!-- Masking to blend the robot seamlessly without a box -->
+						<div class="w-full h-full drop-shadow-2xl" style="-webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 70%); mask-image: radial-gradient(circle at center, black 40%, transparent 70%);">
+							<img src="/images/robo.jpg" alt="AI Robot" class="w-full h-full object-cover scale-110 hover:scale-125 transition-transform duration-[2s]" />
+						</div>
+					</div>
+
+					<!-- Overlapping Glass Panel (Left) -->
+					<div class="absolute left-0 md:left-8 top-1/2 -translate-y-1/2 w-full max-w-lg md:max-w-xl gs-slide-left z-20 bg-white/5 backdrop-blur-2xl p-8 md:p-14 rounded-3xl border-l border-t border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.3)]">
+						<div class="w-12 h-1 bg-blue-300 mb-8 rounded-full shadow-[0_0_15px_rgba(147,197,253,0.8)]"></div>
+						<h2 class="text-5xl md:text-7xl font-black leading-tight text-white drop-shadow-xl mb-6" style="font-family: 'Playfair Display', serif; text-shadow: 2px 4px 15px rgba(0,0,0,0.4);">
+							Intelligent <br />
+							<span class="italic font-light text-blue-200">Evolution</span>
+						</h2>
+						<p class="text-white text-lg md:text-xl lg:text-[1.25rem] font-medium leading-relaxed drop-shadow-md border-l-[4px] border-white/80 pl-6 text-left" style="font-family: 'Outfit', sans-serif;">
+							AI-Powered Transformation. We bridge the gap between complex AI concepts and practical business applications. By delivering robust, efficient, and scalable solutions, we transform your operations for the modern digital era.
+						</p>
+					</div>
+					
+				</div>
+			</section>
+
+			<!-- Section 3: Problem Analysis -->
+			<section class="min-h-screen w-full flex items-center justify-center px-6 relative overflow-hidden gs-pin-section">
+				<div class="max-w-5xl w-full mx-auto flex flex-col items-center text-center gap-8 relative z-10 gs-section">
+					<h2 class="gs-item text-6xl md:text-7xl lg:text-[6.5rem] font-black leading-tight text-white drop-shadow-xl" style="font-family: 'Playfair Display', serif; text-shadow: 2px 4px 15px rgba(0,0,0,0.4);">
+						Our <br />
+						<span class="italic font-light text-blue-100">Methodology</span>
+					</h2>
+					<p class="gs-item text-white text-xl md:text-2xl lg:text-[1.35rem] font-medium leading-relaxed drop-shadow-md max-w-4xl mt-6 border-l-[6px] border-white/90 pl-6 text-left" style="font-family: 'Outfit', sans-serif;">
+						Strategic Problem Analysis. Every great solution starts with deep understanding. We meticulously analyze your unique challenges, dissect the core problems, and engineer tailored strategies that guarantee effective, lasting results.
+					</p>
+				</div>
+			</section>
+
+			<!-- Beach Image Layer -->
+			<div class="absolute bottom-0 left-0 w-full h-[100vh] z-0 pointer-events-none">
+				<div class="w-full h-full mix-blend-multiply" 
+					 style="background-image: url('/beach.jpg'), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2073&q=80'); background-size: cover; background-position: center bottom; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to top, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);">
+				</div>
+			</div>
+		</div>
+
+		<!-- Footer -->
+		<Footer />
+	</main>
+
+	<script>
+		// Force page to scroll to top on reload to ensure animations trigger correctly
+		if (history.scrollRestoration) {
+			history.scrollRestoration = 'manual';
+		}
+		window.scrollTo(0, 0);
+
+		import gsap from "gsap";
+		import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+		gsap.registerPlugin(ScrollTrigger);
+
+		// Pin each section to feel like a container slideshow (stagger 2 sec effect)
+		gsap.utils.toArray(".gs-pin-section").forEach(function (section) {
+			ScrollTrigger.create({
+				trigger: section as HTMLElement,
+				start: "top top",
+				pin: true,
+				pinSpacing: true,
+				end: "+=150%", // Pins for 1.5 viewport heights
+			});
+		});
+
+		// Two-column Slide in and out animations
+		gsap.utils.toArray(".gs-slide-section").forEach(function (section) {
+			const left = (section as HTMLElement).querySelector(".gs-slide-left");
+			const right = (section as HTMLElement).querySelector(".gs-slide-right");
+			
+			if(left) {
+				gsap.from(left, {
+					scrollTrigger: { trigger: section as HTMLElement, start: "top 85%", end: "bottom 15%", toggleActions: "play none none reverse" },
+					x: -150, opacity: 0, duration: 1.2, ease: "power3.out"
+				});
+			}
+			if(right) {
+				gsap.from(right, {
+					scrollTrigger: { trigger: section as HTMLElement, start: "top 85%", end: "bottom 15%", toggleActions: "play none none reverse" },
+					x: 150, opacity: 0, duration: 1.2, ease: "power3.out"
+				});
+			}
+		});
+
+		// Reveal animations for content sequentially (stagger)
+		gsap.utils.toArray(".gs-section").forEach(function (section) {
+			const items = (section as HTMLElement).querySelectorAll(".gs-item");
+			gsap.from(items, {
+				scrollTrigger: {
+					trigger: section as HTMLElement,
+					start: "top 80%",
+				},
+				y: 80,
+				opacity: 0,
+				duration: 1.2,
+				stagger: 0.3,
+				ease: "power4.out",
+			});
+		});
+	</script>
+
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,900;1,400&display=swap');
+		.cloud-bg {
+			background-image:
+				url("http://www.pngmart.com/files/1/Clouds-PNG-Pic.png"),
+				url("https://myphuket-holiday.com/wp-content/uploads/revslider/homepage/cloud.png"),
+				url("http://pngimg.com/uploads/cloud/cloud_PNG7.png"),
+				url("https://myphuket-holiday.com/wp-content/uploads/revslider/homepage/cloud.png"),
+				linear-gradient(to bottom, #0984e3, #0985e396);
+			background-size: 100%, 40%, 50%, 20%, cover;
+			background-repeat: no-repeat;
+			background-position:
+				-300px 10%,
+				-200px 70%,
+				200px 40%,
+				400px 80%,
+				100%;
+			animation: animater 20s 4s ease-out infinite alternate;
+		}
+
+		@keyframes animater {
+			to {
+				background-position:
+					200px 10%,
+					500px 70%,
+					600px 40%,
+					800px 80%,
+					100%;
+				background-size: 100%, 40%, 50%, 20%, cover;
+			}
+		}
+	</style>
+</Layout>

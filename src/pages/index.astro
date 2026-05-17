@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Loading... | CODENIFT AI">
+	<main class="h-screen w-full bg-black flex flex-col items-center justify-center relative overflow-hidden">
+		<!-- Background Glow -->
+		<div class="absolute w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] animate-pulse"></div>
+
+		<!-- Logo / Brand -->
+		<div class="z-10 text-center space-y-8">
+			<div class="w-20 h-20 bg-white rounded-full mx-auto flex items-center justify-center text-black font-black text-2xl animate-bounce shadow-2xl shadow-blue-500/50">
+				C
+			</div>
+			<div class="space-y-2">
+				<h1 class="text-white text-3xl font-black tracking-[0.3em] uppercase">CODENIFT AI</h1>
+				<p class="text-blue-400 text-sm font-bold tracking-widest uppercase opacity-60" id="loading-status">Initializing Cinematic Engine</p>
+			</div>
+			
+			<!-- Progress Bar Container -->
+			<div class="w-64 h-[2px] bg-white/10 rounded-full mx-auto relative overflow-hidden">
+				<div id="progress-bar" class="absolute top-0 left-0 h-full w-0 bg-blue-500 transition-all duration-300"></div>
+			</div>
+		</div>
+
+		<!-- Footer Info -->
+		<div class="absolute bottom-12 text-white/20 text-[10px] tracking-[0.5em] uppercase font-bold">
+			PRELOADING EXPERIENCE
+		</div>
+	</main>
+
+	<script>
+		const progressBar = document.getElementById('progress-bar');
+		const statusText = document.getElementById('loading-status');
+		const frameCount = 186;
+		let loadedCount = 0;
+
+		const updateProgress = () => {
+			loadedCount++;
+			const progress = (loadedCount / frameCount) * 100;
+			if (progressBar) progressBar.style.width = `${progress}%`;
+			
+			if (progress > 30 && statusText) statusText.innerText = "Loading 3D Sequence";
+			if (progress > 60 && statusText) statusText.innerText = "Optimizing Shaders";
+			if (progress > 90 && statusText) statusText.innerText = "Ready for Launch";
+
+			if (loadedCount === frameCount) {
+				setTimeout(() => {
+					window.location.href = '/home';
+				}, 1000);
+			}
+		};
+
+		// Start preloading
+		for (let i = 1; i <= frameCount; i++) {
+			const img = new Image();
+			img.src = `/images/sequence/${i.toString().padStart(5, '0')}.webp`;
+			img.onload = updateProgress;
+			img.onerror = updateProgress; // Continue even on error
+		}
+	</script>
+</Layout>
